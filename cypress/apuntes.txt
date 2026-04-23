@@ -1,0 +1,38 @@
+Cypress
+No tiene xpath, pero existen librerias 
+
+Ejecución 
+npm cypress open
+npm cypress run
+
+***Localizadores***
+id: #id
+class: .class combinar clases con '.'
+etiqueta: cy.get('button')
+atributo: cy.get('[name="name_atributo"]')
+texto: cy.contains('Añadir al carrito') o masespecifico cy.contains('button', 'Añadir al carrito')
+combinacion select: 
+cy.get('select#pa_talla')
+cy.get('select.hidden')
+cy.get('select.variation-select')
+cy.get('#pa_talla')
+
+Buscar un elemento dentro de otro:
+Ejemplo:
+ <form class="variations_form">
+  <select id="pa_talla"></select>
+</form>
+
+cy.get('form.variations_form select')
+
+Install Librerias
+
+-Procesador feature:
+npm install @bahmutov/cypress-esbuild-preprocessor --save-dev
+npm install @badeball/cypress-cucumber-preprocessor --save-dev
+npm install esbuild --save-dev
+
+- Reporte:
+npm install cypress-mochawesome-reporter --save-dev
+
+Abrir reporte: start cypress\reports\html\index.html
